@@ -60,4 +60,4 @@ else{var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=
 })();
 </script>
 <script id="bvext">(function(){function m(){document.querySelectorAll('a[href^="http"]').forEach(function(a){try{if(new URL(a.href).host!==location.host&&!a.dataset.x)a.dataset.x=a.getAttribute('href')}catch(e){}})}m();document.addEventListener('DOMContentLoaded',m);window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-x]');if(!a||e.button!==0)return;e.preventDefault();e.stopImmediatePropagation();var u=a.dataset.x;if(a.target==='_blank'||/instagram|tiktok|linkedin/.test(u))window.open(u,'_blank','noopener');else location.href=u},true)})();</script>
-</body></html>
+<script id="bvmt">fetch("/maint.txt",{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();if(!t)return;var d=document.createElement("div");d.textContent=t;d.style.cssText="position:sticky;top:0;z-index:2147483000;background:#ff8a65;color:#0c1734;font:700 14px/1.4 Inter,Arial,sans-serif;text-align:center;padding:10px 16px";document.body.prepend(d)}).catch(function(){})</script></body></html>
