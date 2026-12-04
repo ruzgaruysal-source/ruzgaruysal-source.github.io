@@ -1,25 +1,34 @@
-/* December only: blinking string lights around the logo house + a tiny tree */
+/* December only: blinking string lights hanging under the header menu + a Christmas tree beside the logo */
 (function(){
 var d=new Date();if(d.getMonth()!==11)return;
-function go(){
-var im=document.querySelector('.header-logo__image');if(!im||document.querySelector('.bvxl'))return;
-var box=im.parentElement;box.style.position='relative';box.style.display=box.style.display||'inline-block';
-var st=document.createElement('style');
-st.textContent='.bvxl{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:2}'+
-'.bvxl .w{fill:none;stroke:#1b2a44;stroke-width:.45}.bvxl .b{animation:bvxb 1.6s steps(1) infinite}'+
-'.bvxl .b:nth-child(odd){animation-delay:.8s}.bvxl .r{fill:#ff4d4d}.bvxl .g{fill:#ffd447}.bvxl .n{fill:#38d27a}.bvxl .u{fill:#5fb4ff}'+
-'.bvxl .t{fill:#2fae63}.bvxl .tk{fill:#7a4a2a}.bvxl .s{fill:#ffd447;animation:bvxs 2s ease-in-out infinite}'+
-'@keyframes bvxb{0%{opacity:1}50%{opacity:.25}}@keyframes bvxs{50%{opacity:.4}}'+
-'@media(prefers-reduced-motion:reduce){.bvxl .b,.bvxl .s{animation:none}}';
-document.head.appendChild(st);
-/* coordinates match the 159x40 logo image: house roof eaves (8,18) apex (18.7,8.7) eaves (32.7,18) */
-var pts=[[8.3,18.3],[11.2,15.9],[14.15,13.45],[17.1,11],[20,8.6],[22.3,10.6],[29.4,16.4],[31.6,18.3]],cl=['r','g','n','u'];
-var w='M8.3 18.3 Q9.9 17.6 11.2 15.9 Q12.8 15.2 14.15 13.45 Q15.7 12.7 17.1 11 Q18.6 10.3 20 8.6 Q21 10.1 22.3 10.6 M29.4 16.4 Q30.6 17.8 31.6 18.3';
-var b='';pts.forEach(function(p,i){b+='<circle class="b '+cl[i%4]+'" cx="'+p[0]+'" cy="'+(p[1]-.2)+'" r="1.05"/>'});
-var tr='<rect class="tk" x="5.15" y="34" width="1.3" height="1.8"/><path class="t" d="M5.8 26.2 L8.4 30.8 L7.2 30.8 L9 34.2 L2.6 34.2 L4.4 30.8 L3.2 30.8 Z"/>'+
-'<path class="s" d="M5.8 24.5 l.5 1 1.1.1-.8.7.25 1.1-1.05-.6-1.05.6.25-1.1-.8-.7 1.1-.1z"/>'+
-'<circle class="b r" cx="5" cy="30" r=".6"/><circle class="b g" cx="7.2" cy="32.8" r=".6"/><circle class="b u" cx="4.3" cy="33.3" r=".6"/>';
-var s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('class','bvxl');s.setAttribute('viewBox','0 0 159 40');s.setAttribute('preserveAspectRatio','none');s.setAttribute('aria-hidden','true');
-s.innerHTML='<path class="w" d="'+w+'"/><g>'+b+'</g><g>'+tr+'</g>';
-box.appendChild(s)}
+var NS='http://www.w3.org/2000/svg',CL=['#ff3b3b','#ffd23f','#2fd27a','#4fb0ff','#ff7ad9'];
+function css(){if(document.getElementById('bvxmcss'))return;var st=document.createElement('style');st.id='bvxmcss';
+st.textContent='.bvxmg{position:absolute;left:0;right:0;top:100%;height:26px;margin-top:-6px;pointer-events:none;z-index:30;overflow:visible}'+
+'.bvxmg svg{width:100%;height:26px;display:block;overflow:visible}.bvxmg .w{fill:none;stroke:#9fb4d6;stroke-width:1.4}'+
+'.bvxmg .b{animation:bvxmb 1.4s ease-in-out infinite}.bvxmg .b.o{animation-delay:.7s}.bvxmg .cap{fill:#2b3a55}'+
+'@keyframes bvxmb{0%,100%{opacity:1;filter:drop-shadow(0 0 4px currentColor)}50%{opacity:.3;filter:none}}'+
+'.bvxmt{position:absolute!important;right:100%!important;left:auto!important;top:auto!important;bottom:-1px!important;margin:0 4px 0 0!important;display:block!important;max-width:none!important;pointer-events:none;overflow:visible}'+
+'.bvxmt .s{animation:bvxms 1.8s ease-in-out infinite;transform-origin:20px 6px}.bvxmt .o{animation:bvxmb 1.6s ease-in-out infinite}.bvxmt .o2{animation:bvxmb 1.6s ease-in-out .8s infinite}'+
+'@keyframes bvxms{50%{transform:scale(1.25)}}'+
+'@media(prefers-reduced-motion:reduce){.bvxmg .b,.bvxmt .s,.bvxmt .o,.bvxmt .o2{animation:none}}';
+document.head.appendChild(st)}
+function garland(){var row=document.querySelector('.header__row--top')||document.querySelector('header');if(!row||row.querySelector('.bvxmg'))return;
+if(getComputedStyle(row).position==='static')row.style.position='relative';
+var w=row.clientWidth||innerWidth,gap=innerWidth<760?34:42,n=Math.max(6,Math.round(w/gap)),seg=w/n,p='M0 2',b='';
+for(var i=0;i<n;i++){var x0=i*seg,x1=x0+seg;p+=' Q'+(x0+seg/2).toFixed(1)+' 14 '+x1.toFixed(1)+' 2'}
+for(var j=0;j<n;j++){var cx=j*seg+seg/2,col=CL[j%CL.length];b+='<g class="b'+(j%2?' o':'')+'" style="color:'+col+'"><rect class="cap" x="'+(cx-2.5).toFixed(1)+'" y="6.5" width="5" height="4" rx="1"/><ellipse cx="'+cx.toFixed(1)+'" cy="15.5" rx="4.2" ry="6" fill="'+col+'"/></g>'}
+var g=document.createElement('div');g.className='bvxmg';g.setAttribute('aria-hidden','true');
+g.innerHTML='<svg viewBox="0 0 '+w+' 26" preserveAspectRatio="none"><path class="w" d="'+p+'"/>'+b+'</svg>';row.appendChild(g)}
+function tree(){var im=document.querySelector('.header-logo__image');if(!im)return;var box=im.parentElement;if(box.querySelector('.bvxmt'))return;
+if(getComputedStyle(box).position==='static')box.style.position='relative';
+var s=document.createElementNS(NS,'svg');s.setAttribute('class','bvxmt');s.setAttribute('viewBox','0 0 40 56');s.setAttribute('aria-hidden','true');
+s.innerHTML='<rect x="17" y="47" width="6" height="7" rx="1" fill="#7a4a2a"/>'+
+'<path d="M20 6 L33 24 H27 L36 36 H29 L38 48 H2 L11 36 H4 L13 24 H7 Z" fill="#1f9a55"/>'+
+'<path d="M20 6 L33 24 H27 L36 36 H29 L38 48 H20 Z" fill="#17803f"/>'+
+'<path d="M10 30 Q20 34 30 27 M7 42 Q20 46 33 39" fill="none" stroke="#ffd23f" stroke-width="1.4"/>'+
+'<circle class="o" cx="14" cy="22" r="2.2" fill="#ff3b3b"/><circle class="o2" cx="25" cy="30" r="2.2" fill="#4fb0ff"/><circle class="o" cx="12" cy="38" r="2.2" fill="#ffd23f"/><circle class="o2" cx="28" cy="43" r="2.2" fill="#ff3b3b"/><circle class="o2" cx="20" cy="17" r="1.8" fill="#ff7ad9"/>'+
+'<path class="s" d="M20 0 l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6z" fill="#ffd23f"/>';
+var h=Math.round((im.getBoundingClientRect().height||(innerWidth<990?24:40))*(innerWidth<990?1.5:1.15));s.style.setProperty('height',h+'px','important');s.style.setProperty('width',Math.round(h*40/56)+'px','important');box.appendChild(s)}
+function go(){css();garland();tree()}
+var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){var g=document.querySelector('.bvxmg');g&&g.remove();garland()},250)});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
