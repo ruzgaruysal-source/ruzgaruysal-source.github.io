@@ -3,7 +3,7 @@
 var d=new Date();if(d.getMonth()!==11)return;
 var NS='http://www.w3.org/2000/svg',CL=['#ff3b3b','#ffd23f','#2fd27a','#4fb0ff','#ff7ad9'];
 function css(){if(document.getElementById('bvxmcss'))return;var st=document.createElement('style');st.id='bvxmcss';
-st.textContent='.bvxmg{position:absolute;left:0;right:0;top:100%;height:26px;margin-top:-6px;pointer-events:none;z-index:30;overflow:visible}'+
+st.textContent='.bvxmg{position:absolute;left:0;right:0;top:100%;height:26px;margin-top:-6px;pointer-events:none;z-index:30;overflow:visible}body:has(header-drawer details[open]) .bvxmg,body:has(header-drawer details[open]) .bvxmt,body:has(.menu-drawer[open]) .bvxmg,body:has(details.menu-opening) .bvxmg{display:none!important}'+
 '.bvxmg svg{width:100%;height:26px;display:block;overflow:visible}.bvxmg .w{fill:none;stroke:#9fb4d6;stroke-width:1.4}'+
 '.bvxmg .b{animation:bvxmb 1.4s ease-in-out infinite}.bvxmg .b.o{animation-delay:.7s}.bvxmg .cap{fill:#2b3a55}'+
 '@keyframes bvxmb{0%,100%{opacity:1;filter:drop-shadow(0 0 4px currentColor)}50%{opacity:.3;filter:none}}'+
