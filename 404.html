@@ -35,11 +35,22 @@ p{color:var(--dim);max-width:520px}
 .pc img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:#fff}
 small.k{font:700 11px Inter,system-ui;letter-spacing:.16em;color:var(--dim);margin-top:22px}
 @media(max-width:520px){.pr{grid-template-columns:1fr 1fr 1fr;gap:8px}.pc{font-size:11px;padding:7px}}
+
+.big{perspective:600px}.big .d{display:inline-block;animation:fl 3.2s ease-in-out infinite;text-shadow:0 6px 0 #24407e}.big .d.r{animation-delay:-1.6s}
+@keyframes fl{50%{transform:translateY(-10px) rotateX(10deg)}}
+.big .o{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 .07em var(--btn) inset,0 0 40px 6px rgba(255,138,101,.35)}}
+h1,p,.floor,.score,.b,small.k,.pr{opacity:0;transform:translateY(16px);animation:up .7s cubic-bezier(.2,.7,.2,1) forwards}
+h1{animation-delay:.15s}p{animation-delay:.3s}.floor{animation-delay:.45s}.score{animation-delay:.55s}.b{animation-delay:.65s}small.k{animation-delay:.8s}.pr{animation-delay:.9s}
+@keyframes up{to{opacity:1;transform:none}}
+.b a{transition:transform .2s,box-shadow .2s}.b a:hover{transform:translateY(-3px);box-shadow:0 8px 0 #24407e}
+.pc{position:relative;overflow:hidden}.pc:after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.18),transparent);transform:skewX(-20deg);animation:sh 4s ease-in-out infinite}
+.pc:nth-child(2):after{animation-delay:1.3s}.pc:nth-child(3):after{animation-delay:2.6s}@keyframes sh{0%,60%{left:-60%}100%{left:130%}}
+.cf{position:fixed;top:-12px;width:8px;height:12px;z-index:5;pointer-events:none;animation:cf 2.6s linear forwards}@keyframes cf{to{transform:translateY(110vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <canvas id="sky"></canvas>
 <main class="w">
-<div class="big" aria-label="404">4<span class="o" aria-hidden="true"><i></i><b></b></span>4</div>
+<div class="big" aria-label="404"><span class="d">4</span><span class="o" aria-hidden="true"><i></i><b></b></span><span class="d r">4</span></div>
 <h1>This room is spotless. And empty.</h1>
 <p>The page you were looking for moved out. While you are here, help our little scrubber clean up the dust bunnies.</p>
 <div class="floor" id="fl" aria-label="Mini game: tap the dust bunnies">
@@ -58,10 +69,16 @@ small.k{font:700 11px Inter,system-ui;letter-spacing:.16em;color:var(--dim);marg
 <script>
 (function(){
 var c=document.getElementById('sky'),x=c.getContext('2d'),S=[];function rs(){c.width=innerWidth;c.height=innerHeight;S=[];for(var i=0;i<90;i++)S.push({x:Math.random()*c.width,y:Math.random()*c.height*.7,r:Math.random()*1.4+.3,p:Math.random()*6})}rs();addEventListener('resize',rs);
-(function d(t){x.clearRect(0,0,c.width,c.height);S.forEach(function(s){x.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s.p));x.fillStyle='#e9efff';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill()});requestAnimationFrame(d)})(0);
+var BB=[],SH=null,mx=0,my=0;for(var i=0;i<(innerWidth<760?10:18);i++)BB.push({x:Math.random()*innerWidth,y:innerHeight+Math.random()*innerHeight,r:6+Math.random()*16,v:.25+Math.random()*.5,p:Math.random()*6});
+addEventListener('pointermove',function(e){mx=(e.clientX/innerWidth-.5);my=(e.clientY/innerHeight-.5)});
+(function d(t){x.clearRect(0,0,c.width,c.height);S.forEach(function(s){x.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s.p));x.fillStyle='#e9efff';x.beginPath();x.arc(s.x-mx*8,s.y-my*8,s.r,0,7);x.fill()});
+x.globalAlpha=1;BB.forEach(function(b){b.y-=b.v;b.p+=.012;var bx=b.x+Math.sin(b.p)*14-mx*20;if(b.y<-40){b.y=c.height+40;b.x=Math.random()*c.width}x.strokeStyle='#bcd6ff';x.lineWidth=1.4;x.globalAlpha=.55;x.beginPath();x.arc(bx,b.y,b.r,0,7);x.stroke();x.globalAlpha=.8;x.fillStyle='#e9efff';x.beginPath();x.arc(bx-b.r*.35,b.y-b.r*.35,b.r*.18,0,7);x.fill()});
+if(!SH&&Math.random()<.004)SH={x:c.width*(.6+Math.random()*.4),y:c.height*Math.random()*.25,l:0};if(SH){SH.l+=1;var px=SH.x-SH.l*9,py=SH.y+SH.l*6;var g=x.createLinearGradient(px,py,px+90,py-60);g.addColorStop(0,'#fffbe6');g.addColorStop(1,'rgba(255,251,230,0)');x.globalAlpha=1;x.strokeStyle=g;x.lineWidth=2.2;x.beginPath();x.moveTo(px,py);x.lineTo(px+90,py-60);x.stroke();if(SH.l>60)SH=null}
+x.globalAlpha=1;requestAnimationFrame(d)})(0);
+var bg=document.querySelector('.big');addEventListener('pointermove',function(){bg.style.transform='rotateY('+(mx*14)+'deg) rotateX('+(-my*10)+'deg)'});
 var fl=document.getElementById('fl'),bot=document.getElementById('bot'),sc=document.getElementById('sc'),win=document.getElementById('win'),n=0,N=6;
 var DS='<svg viewBox="0 0 34 26"><ellipse cx="17" cy="16" rx="15" ry="9" fill="#9fb0d6"/><circle cx="8" cy="10" r="6" fill="#9fb0d6"/><circle cx="24" cy="9" r="7" fill="#9fb0d6"/><circle cx="12" cy="14" r="1.6" fill="#0c1734"/><circle cx="21" cy="14" r="1.6" fill="#0c1734"/></svg>';
-var sp=0;function spawn(){if(sp>=N)return;sp++;var b=document.createElement('button');b.className='dust';b.setAttribute('aria-label','Dust bunny');b.innerHTML=DS;var W=fl.clientWidth-40;b.style.left=(20+Math.random()*(W-20))+'px';b.style.animationDelay=(Math.random()*1.5)+'s';b.onclick=function(){if(b.dataset.h)return;b.dataset.h=1;bot.style.left=(parseFloat(b.style.left)-12)+'px';setTimeout(function(){b.classList.add('gone');for(var k=0;k<4;k++){var s=document.createElement('i');s.className='spark';s.style.left=(parseFloat(b.style.left)+Math.random()*30)+'px';s.style.bottom=(10+Math.random()*30)+'px';fl.appendChild(s);setTimeout(function(s){s.remove()}.bind(null,s),700)}n++;sc.textContent='DUST BUNNIES CLEANED: '+n+' / '+N;setTimeout(function(){b.remove()},500);if(n<N)setTimeout(spawn,350);else{win.style.display='block';sc.textContent='ROOM CLEAN · '+N+' / '+N}},500)};fl.appendChild(b)}
+var sp=0;function spawn(){if(sp>=N)return;sp++;var b=document.createElement('button');b.className='dust';b.setAttribute('aria-label','Dust bunny');b.innerHTML=DS;var W=fl.clientWidth-40;b.style.left=(20+Math.random()*(W-20))+'px';b.style.animationDelay=(Math.random()*1.5)+'s';b.onclick=function(){if(b.dataset.h)return;b.dataset.h=1;bot.style.left=(parseFloat(b.style.left)-12)+'px';setTimeout(function(){b.classList.add('gone');for(var k=0;k<4;k++){var s=document.createElement('i');s.className='spark';s.style.left=(parseFloat(b.style.left)+Math.random()*30)+'px';s.style.bottom=(10+Math.random()*30)+'px';fl.appendChild(s);setTimeout(function(s){s.remove()}.bind(null,s),700)}n++;sc.textContent='DUST BUNNIES CLEANED: '+n+' / '+N;setTimeout(function(){b.remove()},500);if(n<N)setTimeout(spawn,350);else{win.style.display='block';sc.textContent='ROOM CLEAN · '+N+' / '+N;for(var q=0;q<60;q++){var f=document.createElement('i');f.className='cf';f.style.left=Math.random()*100+'vw';f.style.background=['#ff8a65','#bcd6ff','#e9efff'][q%3];f.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(f);setTimeout(function(f){f.remove()}.bind(null,f),3600)}}},500)};fl.appendChild(b)}
 spawn();setTimeout(spawn,200);
 })();
 </script>
